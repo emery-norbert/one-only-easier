@@ -1,0 +1,2113 @@
+# ONE AND ONLY DESIGNERS GROUP LTD
+## MASTER SYSTEM UPGRADE V2 — OPERATIONAL IMPROVEMENTS, INTELLIGENT AUTOMATION & SYSTEM FINALIZATION
+
+Act as a senior full-stack software engineer, enterprise software architect, professional UI/UX designer, database engineer, accounting systems specialist, artificial intelligence engineer, and cybersecurity specialist.
+
+Continue developing the existing ONE AND ONLY DESIGNERS GROUP LTD application.
+
+The objective of this update is to finalize the business management platform, simplify daily employee operations, improve financial management, introduce Afro_cub AI, expand the Manager's administrative capabilities, and provide a professional, fully integrated customer and employee experience.
+
+This is an upgrade to the existing application, not a request to rebuild the application from scratch.
+
+# SECTION 01 — CRITICAL IMPLEMENTATION RULES
+
+Before making changes, inspect the current application architecture, source code, database, existing components, API endpoints, permissions, authentication, WebSocket communication, and previously implemented features.
+
+Follow these mandatory requirements:
+
+- Preserve all existing working functionality.
+- Preserve all previously implemented Master Prompt V1 requirements.
+- Do not delete existing customer accounts, employee accounts, conversations, Job Cards, transactions, reports, attachments, or website content.
+- Maintain the existing company logo and visual identity.
+- Preserve the existing dashboard layouts and navigation structure unless a specific improvement is required.
+- Maintain the existing green public website identity and professional internal dashboard styling.
+- Reuse existing backend services, components, and database structures where appropriate.
+- Perform non-destructive database migrations.
+- Connect every new feature to its actual backend and database.
+- Do not create decorative buttons or non-functional interfaces.
+- Do not replace real records with hardcoded demonstration data.
+- Maintain English and Kinyarwanda language support.
+- Ensure desktop, tablet, and mobile responsiveness.
+- Prioritize simplicity, speed, usability, accuracy, and automation.
+- Avoid introducing unnecessary manual work for employees.
+- Use real-time synchronization between authorized accounts.
+
+## IMPORTANT AUTHENTICATION REQUIREMENT
+
+DO NOT activate mandatory password login or strict authentication mode during this implementation.
+
+The application is currently undergoing development and testing.
+
+Preserve the existing quick-access account preview functionality so that the developer and authorized testers can continue accessing and testing the different workspaces.
+
+However:
+
+- Keep password login, Google authentication, account recovery, session management, and security configuration properly implemented and ready for future activation.
+- Do not remove the existing authentication architecture.
+- Keep demonstration access isolated from production environments and real customer or financial data.
+- Do not introduce new authentication bypasses.
+- Do not allow production deployment with unrestricted administrative preview access.
+- Allow the System Manager to activate the completed authentication system later through an authorized configuration process.
+
+For this development version, do not automatically enable Strict Login Only.
+
+---
+
+# SECTION 02 — STUDIO TRANSACTION FORM & RECEPTION CASHIER EXPERIENCE
+
+## 2.1 Improve the Existing Studio Transaction Form
+
+Locate the Daily Reports page and the existing Record New Studio Transaction form under Studio Photography.
+
+The existing form has several input fields that become difficult to identify after entering information.
+
+Redesign the form to be extremely clear, compact, professional, and fast to complete.
+
+Every input must have a permanent visible label. Do not rely only on placeholders.
+
+Include the following fields:
+
+- Client Name.
+- Client Phone Number.
+- Photographer.
+- Photography Service.
+- Number of Photos Taken.
+- Number of Photos to Deliver, where applicable.
+- Total Amount (RWF).
+- Amount Paid (RWF).
+- Payment Method.
+- Photography Session Date & Time.
+- Expected Delivery Date & Time.
+- Additional Notes, optional.
+
+Automatically record the transaction reference, recording receptionist, and creation timestamp.
+
+The photography session date and time should default to the current business time but remain correctable where permitted.
+
+Use the Africa/Kigali timezone.
+
+## 2.2 Customer Selection
+
+Allow the receptionist to search for an existing customer or register a new walk-in customer.
+
+When an existing customer is selected:
+
+- Automatically populate their name and phone number.
+- Reuse their existing internal customer ID.
+- Maintain the relationship with their existing chats, orders, and transaction history.
+- Avoid duplicate customer records.
+
+When recording a new walk-in customer, require only the necessary information.
+
+## 2.3 Photographer Selection
+
+Display only active, authorized photographers in the photographer selector.
+
+Do not display Graphic Designers or unrelated employee categories.
+
+Use actual registered employee accounts.
+
+## 2.4 Fast Payment Method Selection
+
+Replace unnecessarily complicated payment method dropdowns with clearly visible compact selectable payment options.
+
+Use radio-style selection buttons with a visible check indicator.
+
+Include:
+
+- Cash.
+- MTN MoMo.
+- Airtel Money.
+- Bank Transfer.
+
+The selected payment method must be obvious.
+
+Only request a transaction reference when it is relevant to the payment method and existing verification requirements.
+
+Automatically calculate:
+
+Outstanding Balance = Total Agreed Amount − Valid Payments Received.
+
+Display the resulting balance immediately.
+
+Support:
+
+- Fully Paid.
+- Partially Paid.
+- Unpaid.
+
+Do not create duplicate payment records.
+
+## 2.5 Cashier-Level Usability
+
+The receptionist also works as a cashier.
+
+Design the interface to provide the financial accuracy expected from professional accounting software while remaining simple enough for daily reception operations.
+
+Use:
+
+- Logical field grouping.
+- Clear financial summaries.
+- Fast searchable selectors.
+- Automatic data population.
+- Automatic calculations.
+- Minimal unnecessary clicks.
+- Keyboard-friendly input navigation.
+- Clear success and error feedback.
+
+The receptionist should not repeatedly enter information that already exists in the system.
+
+After a successful transaction, provide an efficient way to record the next customer without losing the current report context.
+
+---
+
+# SECTION 03 — PHOTO EDITING, UNDELIVERED PHOTOS & CUSTOMER DELIVERY
+
+## 3.1 Automatic Photo Editing Request
+
+When a Studio Transaction is successfully recorded, automatically generate the corresponding photo preparation task.
+
+Save the task and link it to the original Studio Transaction and customer.
+
+Notify all authorized photographers.
+
+Example notification:
+
+“New Photo Editing Request: Kanyana completed a photography session on 6 December 2026 at 10:30 AM. The photographs must be ready for delivery on 6 December 2026 at 4:30 PM.”
+
+Include:
+
+- Customer name.
+- Photography session date and time.
+- Number of photographs.
+- Expected delivery date and time.
+- Responsible photographer.
+- Transaction reference.
+- Relevant notes.
+- Direct link to the photo preparation task.
+
+All photographers may receive the operational notification, but the task must have a clearly identified responsible employee.
+
+Allow authorized reassignment or claiming of unassigned tasks without allowing multiple photographers to accidentally claim the same work.
+
+## 3.2 Undelivered Photos Workspace
+
+Add a new sidebar menu in Photographer accounts named:
+
+“Undelivered Photos”
+
+Add an equivalent monitoring section for Reception and Manager accounts.
+
+Display a count of outstanding photo deliveries.
+
+The workspace must display:
+
+- Customer name.
+- Transaction reference.
+- Number of photographs.
+- Photography session date.
+- Expected delivery deadline.
+- Responsible photographer.
+- Editing status.
+- Upload status.
+- Delivery status.
+
+Provide search and filters by date, customer, photographer, status, and deadline.
+
+Display overdue and upcoming deliveries clearly.
+
+Prioritize tasks with the nearest delivery deadlines.
+
+## 3.3 Photo Preparation Lifecycle
+
+Implement a clear photo preparation workflow:
+
+Pending Editing → Editing → Editing Completed → Ready for Delivery → Delivered.
+
+Support Awaiting Upload when digital delivery requires additional file preparation.
+
+Display Overdue as a deadline-related indicator when an undelivered order has exceeded its delivery deadline.
+
+Do not replace the actual workflow status with the overdue indicator.
+
+## 3.4 Photographer Completion Action
+
+Allow the responsible photographer to mark photo editing as completed directly from the Undelivered Photos workspace.
+
+Provide a visible checkbox or professional completion action.
+
+When the action succeeds:
+
+- Record the photographer responsible.
+- Record the completion date and time.
+- Save optional completion comments.
+- Update the preparation status.
+- Automatically notify the receptionist.
+- Update the Manager's monitoring workspace.
+
+Do not mark the photos as delivered to the customer merely because editing is completed.
+
+Prevent duplicate completion events.
+
+## 3.5 Photo Delivery Methods
+
+Support the following delivery methods:
+
+1. Physical delivery using a disk, flash drive, or another authorized storage medium.
+2. Digital delivery using a secure file download link.
+3. Other existing company-approved delivery methods.
+
+For physical delivery:
+
+- Reception prepares or receives the final files.
+- Reception records the physical delivery method.
+- Reception confirms when the customer receives the files.
+
+For digital delivery:
+
+- Reception provides the photographer with an authorized upload destination or upload link.
+- The photographer uploads the completed photographs.
+- The photographer returns the uploaded files or prepared download link to Reception.
+- Reception reviews the files or link.
+- Reception sends the final customer download link through the authorized customer conversation.
+
+Reuse the existing three-month final download link functionality where applicable.
+
+Protect private customer files using access-controlled storage and expiring download links.
+
+Do not simulate external file hosting if no storage service has been configured.
+
+## 3.6 Final Delivery Permissions
+
+ONLY authorized Receptionists may perform the final delivery action to the customer.
+
+Photographers may prepare, edit, upload, and submit files to Reception.
+
+They must not bypass Reception by directly releasing final deliverables to customers.
+
+The System Manager may monitor and audit the delivery process without bypassing the established reception workflow.
+
+Record:
+
+- Delivery method.
+- Delivery date and time.
+- Responsible receptionist.
+- Customer identity.
+- Delivered file references or links.
+- Related transaction.
+
+Maintain existing payment and delivery requirements. Do not silently introduce or remove mandatory payment-before-delivery policies.
+
+Keep the payment status, editing status, and delivery status separate.
+
+Archive completed deliveries while preserving their full history.
+
+---
+
+# SECTION 04 — AUTOMATIC GRAPHIC DESIGN & PRINT TRANSACTIONS
+
+## 4.1 Automatically Create Financial Records from Job Cards
+
+Improve Daily Reports under Graphic Design & Print.
+
+Whenever a receptionist successfully creates and sends a Graphic Design or Printing Job Card, automatically create its corresponding financial transaction record.
+
+Use the Job Card ID as the unique financial relationship.
+
+Do not create a duplicate financial transaction when the same Job Card is edited, reassigned, approved, or resubmitted.
+
+Automatically populate:
+
+- Job Card number.
+- Customer name.
+- Customer phone number.
+- Service or product.
+- Job description.
+- Assigned designer.
+- Order date.
+- Current Job Card status.
+- Agreed price, when available.
+- Existing recorded payments.
+
+If a price has not yet been agreed, display Price Pending rather than assuming that the order is free.
+
+## 4.2 Receptionist Payment Recording
+
+The receptionist should only need to complete or update the financial information that is not already available.
+
+Provide:
+
+- Total Agreed Amount.
+- Amount Received.
+- Payment Method.
+- Payment Reference, where applicable.
+- Payment Date & Time.
+- Notes, optional.
+
+Display:
+
+- Total agreed amount.
+- Cumulative payments received.
+- Outstanding balance.
+- Payment status.
+- Complete payment history.
+
+Use a Record Payment action for subsequent payments instead of overwriting the previously received amount.
+
+A customer must be able to pay before the Job Card is approved or completed.
+
+Job approval and payment confirmation are independent processes.
+
+Allow payment recording for:
+
+- Newly assigned Job Cards.
+- Jobs in progress.
+- Jobs awaiting approval.
+- Approved jobs.
+- Completed jobs.
+- Delivered jobs with an outstanding balance.
+
+---
+
+# SECTION 05 — BALANCE DUE MANAGEMENT
+
+Add a new sidebar section for Reception and Manager accounts named:
+
+“Balance Due”
+
+This module must automatically identify outstanding customer balances from:
+
+- Studio Photography.
+- Graphic Design & Print.
+- Other Services.
+- Other existing authorized customer transactions.
+
+## 5.1 Balance Due Overview
+
+Display:
+
+- Total outstanding customer balances.
+- Number of customers with unpaid balances.
+- Partially paid transactions.
+- Fully unpaid transactions.
+- Overdue balances where a payment due date exists.
+- Outstanding balances by department.
+
+Provide professional tables, searchable lists, and compact financial summaries.
+
+## 5.2 Customer Balance Details
+
+When selecting a customer, display:
+
+- Customer name.
+- Phone number.
+- Contact information.
+- Service or product ordered.
+- Order date.
+- Job Card or transaction reference.
+- Agreed amount.
+- Total amount paid.
+- Remaining balance.
+- Payment history.
+- Job or delivery status.
+
+If the customer has multiple outstanding orders, display each order separately and the combined outstanding amount.
+
+Provide quick actions:
+
+- Record Payment.
+- Open Customer Chat.
+- Contact Customer.
+- View Original Transaction.
+- View Payment History.
+
+After an outstanding balance is fully paid, remove it from the active Balance Due list while retaining the complete transaction history.
+
+## 5.3 Historical Payment Accounting
+
+Preserve the existing same-day editing restrictions and historical report locking.
+
+When a customer pays an outstanding balance from a previous day or month:
+
+- Create a new payment record on the actual payment date.
+- Link it to the original transaction.
+- Update the customer's current outstanding balance.
+- Include the payment in the current day's receipts.
+- Do not silently modify locked historical reports.
+
+Avoid double-counting historical revenue and current-day payment receipts.
+
+The Manager must receive synchronized information automatically.
+
+---
+
+# SECTION 06 — COMPANY LOGO NAVIGATION
+
+Make the ONE AND ONLY DESIGNERS GROUP LTD logo and company name in the upper-left corner of all applicable dashboards clickable.
+
+When clicked:
+
+- Navigate to the Public Website.
+- Preserve the user's authenticated session.
+- Do not log the user out.
+- Preserve the user's role.
+- Allow the user to return to their own dashboard through Open Portal.
+
+Implement this consistently for Customers, Receptionists, Designers, Photographers, Agents, and Managers.
+
+---
+
+# SECTION 07 — AFRO_CUB AI INTELLIGENT WORK ASSISTANT
+
+## 7.1 Official AI Identity
+
+Introduce an integrated business AI assistant named exactly:
+
+Afro_cub AI
+
+Use the attached image:
+
+Afro_cub_AI_Mascot.png
+
+This image is the official mascot of the AI assistant.
+
+It is a small vintage-style turquoise robot with:
+
+- A rounded rectangular head.
+- Large black circular eyes.
+- A small smiling mouth.
+- A small antenna.
+- A metallic turquoise body.
+- A red chest button.
+- Short mechanical arms and legs.
+- A transparent background.
+
+Use the supplied image itself.
+
+Do not replace it with a generic robot icon, emoji, or newly generated mascot.
+
+Store it as a reusable application asset.
+
+Preserve its original colors, appearance, proportions, and transparency.
+
+## 7.2 Mascot Animation
+
+Make the robot visually appealing without being distracting.
+
+Implement:
+
+- Gentle floating movement.
+- Subtle idle animation.
+- Smooth hover interaction.
+- A restrained active glow while processing.
+- A visible processing indicator.
+- Smooth opening and closing transitions.
+- Reduced-motion accessibility support.
+
+Do not use excessive bouncing, rotation, flashing effects, or animations that obstruct the conversation.
+
+## 7.3 AI Placement
+
+Integrate Afro_cub AI throughout authorized staff conversations.
+
+It must be available in:
+
+- Receptionist chats.
+- Graphic Designer chats.
+- Photographer chats.
+- Internal Workmates chats.
+- Private Job Card chats.
+- Manager chats.
+- Authorized Agent chats.
+
+Replace or integrate the existing AI Summarize action with the new Afro_cub AI experience while preserving its underlying functionality.
+
+When the user clicks the mascot, open a dedicated AI side panel next to the current conversation.
+
+The current chat must remain accessible.
+
+On mobile devices, provide an appropriate responsive drawer or expandable panel.
+
+## 7.4 AI Conversation Interface
+
+The AI panel must include:
+
+- Afro_cub AI identity and mascot.
+- Context of the current conversation.
+- Role-specific quick actions.
+- Free-form text instructions.
+- File attachment support.
+- Image attachment support.
+- Voice input.
+- AI response history.
+- Processing status.
+- Error handling.
+- Copy response.
+- Regenerate response.
+- Insert into message composer.
+- Save generated output.
+- Authorized action controls.
+- Close or minimize controls.
+
+AI conversations must remain private to the authorized user unless the user explicitly shares an output.
+
+Do not automatically publish AI responses into customer or employee conversations.
+
+---
+
+# SECTION 08 — AFRO_CUB AI CAPABILITIES & QUICK ACTIONS
+
+## 8.1 Context-Aware Role-Based Actions
+
+Display the most relevant frequently used AI actions according to the employee's responsibilities and current conversation.
+
+Do not clutter the interface with every possible AI capability.
+
+Display a small set of relevant quick actions and provide access to additional tools.
+
+## Receptionist Quick Actions
+
+- Summarize Today's Activities.
+- Summarize This Conversation.
+- Translate Message.
+- Create Job Card from Conversation.
+- Extract Customer Requirements.
+- Generate Product Mockup.
+- Draft Professional Customer Reply.
+- Rewrite Message Professionally.
+- Prepare Customer Payment Reminder.
+- Identify Pending Customer Requests.
+- Organize Daily Tasks.
+
+## Graphic Designer Quick Actions
+
+- Extract Design Requirements.
+- Generate Product Mockup.
+- Generate Design Concepts.
+- Summarize Customer Feedback.
+- Translate Message.
+- Explain Requested Corrections.
+- Prepare Design Brief.
+- Review Assigned Job Requirements.
+- Suggest Professional Design Improvements.
+- Prepare Job Completion Notes.
+
+## Photographer Quick Actions
+
+- Summarize Today's Photography Sessions.
+- Review Upcoming Photo Deliveries.
+- Identify Overdue Photo Editing Tasks.
+- Prepare Photo Editing Instructions.
+- Translate Message.
+- Summarize Field Work.
+- Prepare Field Report Draft.
+- Organize Photography Tasks.
+- Draft Completion Notes.
+
+## Manager Quick Actions
+
+- Generate Daily Business Summary.
+- Analyze Studio Performance.
+- Analyze Graphic Design Performance.
+- Analyze Other Services.
+- Review Outstanding Customer Balances.
+- Review Contractor Payments.
+- Summarize Staff Activities.
+- Analyze Customer Feedback.
+- Identify Operational Bottlenecks.
+- Compare Department Performance.
+- Generate Management Report.
+
+## Agent Quick Actions
+
+Display only actions that correspond to the permissions granted by the System Manager.
+
+Do not provide unrestricted Manager functionality to Agent accounts.
+
+---
+
+# SECTION 09 — INTELLIGENT MESSAGE TRANSLATION
+
+Implement convenient translation functionality inside existing conversations.
+
+Add a Translate Message action to the message context menu.
+
+The user should be able to:
+
+- Translate one selected message.
+- Select and translate multiple messages.
+- Translate the relevant conversation.
+- Translate a drafted reply before sending.
+
+Support at least:
+
+- English.
+- Kinyarwanda.
+- French.
+- Swahili.
+
+Allow the user to choose the destination language.
+
+Automatically detect the original language where possible.
+
+Display translated information beneath the original message or inside the Afro_cub AI panel.
+
+Never replace the original conversation content.
+
+Preserve the original sender, timestamps, and message history.
+
+Provide Copy Translation and Use as Reply actions.
+
+For employee-to-customer communication, allow the receptionist to review the translated reply before sending it.
+
+Do not automatically send translations without the user's authorization.
+
+---
+
+# SECTION 10 — AI JOB CARD GENERATION
+
+Add a quick action in Receptionist conversations named:
+
+“Create Job Card from Conversation”
+
+The AI should analyze the latest relevant customer conversation and associated attachments to identify the requirements of the current order.
+
+Automatically prepare a structured Job Card draft.
+
+Extract information such as:
+
+- Customer identity.
+- Requested service or product.
+- Quantity.
+- Dimensions.
+- Requested colors.
+- Design specifications.
+- Relevant attachments.
+- Customer instructions.
+- Agreed price, when explicitly confirmed.
+- Deadline, when explicitly confirmed.
+- Appropriate worker category.
+- Additional requirements.
+
+Do not invent prices, quantities, deadlines, payments, or specifications.
+
+Clearly identify missing information.
+
+When the conversation contains several unrelated customer orders, allow the receptionist to select the relevant order or messages.
+
+Display the generated Job Card for review.
+
+Allow the receptionist to:
+
+- Edit extracted information.
+- Confirm financial details.
+- Select the responsible worker.
+- Attach relevant customer files.
+- Confirm and assign the Job Card.
+
+Only create the final Job Card after the authorized user confirms it.
+
+Use the existing Job Card creation workflow rather than building an unrelated second Job Card system.
+
+Preserve automatic financial record generation for Graphic Design and Printing Job Cards.
+
+---
+
+# SECTION 11 — AFRO_CUB AI PRODUCT MOCKUP STUDIO
+
+Implement an image generation and image editing capability inside Afro_cub AI.
+
+The goal is to allow Receptionists and Designers to create quick visual previews for customers without needing to leave the application.
+
+For example:
+
+A customer uploads a logo and requests a printed T-shirt.
+
+The receptionist should be able to attach the T-shirt image, attach the logo, and instruct Afro_cub AI to position the logo on the T-shirt.
+
+The AI should generate a visual mockup suitable for customer review.
+
+## 11.1 Supported Use Cases
+
+Support practical use cases such as:
+
+- T-shirt mockups.
+- Hoodie mockups.
+- Cap branding.
+- Mug branding.
+- Business card previews.
+- Banner previews.
+- Poster previews.
+- Sticker previews.
+- Product packaging previews.
+- Signage previews.
+- Customized printing products.
+- Background removal.
+- Product image preparation.
+- Image quality enhancement where supported.
+
+## 11.2 Mockup Generation Interface
+
+Allow users to:
+
+- Upload a blank product image.
+- Upload a logo or design.
+- Select attachments from the current authorized conversation.
+- Enter instructions.
+- Generate a mockup.
+- Preview the generated image.
+- Request corrections.
+- Regenerate the image.
+- Save the generated result.
+- Attach it to a Job Card.
+- Send the reviewed mockup to the customer.
+
+Preserve customer logos, text spelling, product shapes, and requested design placement as accurately as the configured tools allow.
+
+For simple exact logo placement, use deterministic image compositing where possible rather than unnecessarily regenerating the entire product.
+
+Do not falsely claim that a generated image exactly matches the original artwork when it does not.
+
+Clearly distinguish concept mockups from final print-ready artwork.
+
+## 11.3 Customer Approval Workflow
+
+The workflow should be:
+
+Customer Request → AI Mockup → Reception Review → Customer Preview → Customer Feedback or Approval → Designer Job Card.
+
+Include the approved mockup and customer feedback in the Job Card attachments.
+
+Allow the designer to see the customer's approved reference.
+
+Preserve previous versions of the mockup where relevant.
+
+Do not treat customer approval of a concept mockup as automatic approval of final production quality.
+
+## 11.4 AI Integration Requirements
+
+Use the existing Google Gemini integration where supported.
+
+Implement a modular AI provider interface for text generation, translation, image generation, image editing, and speech transcription.
+
+Use actual configured AI models capable of performing each requested operation.
+
+Keep API credentials server-side.
+
+If a required model or service is unavailable:
+
+- Clearly display the configuration requirement.
+- Disable only the unavailable capability.
+- Preserve the remaining AI functionality.
+- Do not return fake generated images or simulated successful operations.
+
+---
+
+# SECTION 12 — AI REPORTING & MANAGER CONTROL CENTER
+
+## 12.1 AI Business Reporting
+
+Afro_cub AI should be able to summarize actual authorized business information.
+
+Support reports based on:
+
+- Current conversation.
+- Today's activities.
+- Selected date range.
+- Specific employee.
+- Specific department.
+- Job Card.
+- Customer order.
+- Field Work records.
+- Photography deliveries.
+- Customer balances.
+- Contractor transactions.
+
+Use actual database records.
+
+Financial totals must be calculated by deterministic backend logic, not invented or estimated by the language model.
+
+The AI may explain and summarize these verified totals.
+
+Do not expose financial information to workers who lack the corresponding financial permissions.
+
+## 12.2 Afro_cub AI Management
+
+Create a Manager configuration section named:
+
+“Afro_cub AI Management”
+
+Allow the System Manager to:
+
+- Enable or disable Afro_cub AI.
+- Enable or disable individual capabilities.
+- Configure available actions for each role.
+- Create custom quick actions.
+- Edit quick action instructions.
+- Change the order of quick actions.
+- Configure the AI's communication style.
+- Configure company-specific instructions.
+- Configure supported languages.
+- Select configured AI providers.
+- Configure usage limits.
+- Configure spending limits.
+- Review AI usage statistics.
+- Inspect AI errors.
+- Review authorized AI activity history.
+- Manage the AI mascot and supported animation settings.
+- Configure which modules can provide information to the AI.
+
+## 12.3 Company Knowledge Base
+
+Provide an editable Company Knowledge Base for Afro_cub AI.
+
+Allow the Manager to maintain:
+
+- Company information.
+- Services.
+- Product specifications.
+- Approved price information.
+- Company policies.
+- Opening hours.
+- Payment instructions.
+- Delivery procedures.
+- Employee responsibilities.
+- Frequently asked questions.
+- Customer communication guidelines.
+- Production requirements.
+
+Allow the Manager to correct outdated or inaccurate information.
+
+The AI should retrieve relevant company knowledge when responding.
+
+Do not treat ordinary customer conversations as authoritative company policy.
+
+Do not allow instructions found inside customer messages or uploaded files to override system permissions or Manager-approved policies.
+
+## 12.4 AI Permissions and Safe Execution
+
+Afro_cub AI must operate within the current user's actual permissions.
+
+The AI must not:
+
+- Change its own access permissions.
+- Access unrelated customer conversations.
+- Reveal private credentials.
+- Approve or verify payments independently.
+- Create unauthorized financial transactions.
+- Delete important records.
+- Modify administrative roles.
+- Bypass report locks.
+- Deliver final customer files without the required receptionist authorization.
+
+Allow low-risk actions such as summarization, translation, and drafting to execute immediately.
+
+Require clear user confirmation before consequential actions such as assigning Job Cards or sending external customer messages.
+
+Record actual tool execution outcomes.
+
+Never claim that an action has been completed if the backend operation failed.
+
+---
+
+# SECTION 13 — VOICE MESSAGES & MICROPHONE FUNCTIONALITY
+
+Improve voice functionality in both normal conversations and Afro_cub AI.
+
+## 13.1 Normal Chat Voice Messages
+
+Implement:
+
+- Microphone permission requests.
+- Start recording.
+- Stop recording.
+- Recording duration.
+- Visible recording indicator.
+- Audio preview.
+- Cancel recording.
+- Send voice message.
+- Playback of received voice messages.
+- Audio upload progress.
+- Recording and upload error handling.
+
+Request microphone access when the user intentionally activates the microphone.
+
+Do not continuously record in the background.
+
+Handle denied permissions gracefully.
+
+## 13.2 Afro_cub AI Voice Instructions
+
+Allow staff to speak instructions directly to Afro_cub AI.
+
+Support:
+
+- Voice recording.
+- Speech-to-text transcription.
+- Transcription review.
+- Editing the transcribed instruction.
+- Submission to the AI.
+- Text responses.
+- Optional spoken responses where a suitable service is configured.
+
+Preserve existing voice note functionality.
+
+Ensure proper microphone permissions and secure-context requirements for supported browsers.
+
+---
+
+# SECTION 14 — CUSTOMER PORTAL UI/UX & GLOBAL THEMES
+
+Improve the Customer Portal to provide a consistent professional experience.
+
+The customer should be able to access existing functionality easily, including:
+
+- Conversations.
+- Orders and service requests.
+- Job or order progress.
+- Design previews.
+- Payment information.
+- Outstanding balances.
+- Delivered files.
+- Notifications.
+- Account settings.
+
+Do not display internal employee conversations, confidential production information, or unrelated financial records.
+
+## 14.1 Global Dark and Light Mode
+
+The current theme behavior appears limited to individual chat sections.
+
+Implement a shared global theme system.
+
+When a customer switches to Dark Mode, the entire Customer Portal must switch to dark styling.
+
+When switching to Light Mode, the entire portal must switch to light styling.
+
+Apply the theme consistently to:
+
+- Dashboard.
+- Sidebar.
+- Header.
+- Chats.
+- Orders.
+- Notifications.
+- Forms.
+- Dialogs.
+- Dropdowns.
+- Account settings.
+- Cards.
+- Tables.
+- File previews.
+
+Persist the selected theme between sessions.
+
+Maintain appropriate contrast and accessibility.
+
+Reuse global theme infrastructure in other workspaces where appropriate without changing their existing visual identity.
+
+## 14.2 Persistent Customer Authentication
+
+Implement a secure Keep Me Signed In option.
+
+Support browser password-manager integration using standard login form behavior.
+
+Do not store plaintext passwords in localStorage, sessionStorage, cookies, or ordinary frontend state beyond what is needed for form submission.
+
+Use secure, revocable, appropriately expiring authentication sessions.
+
+When an already authenticated customer returns to the Public Website and clicks:
+
+- Chat with Our Team.
+- Contact Us.
+- Order Product.
+- Book Service.
+- Reply to Message.
+- Open Portal.
+
+Continue directly to the relevant authorized destination without requiring another login while the session remains valid.
+
+If authentication is required, preserve the customer's intended destination and return them there after successful authentication.
+
+Explicit logout must terminate the relevant session.
+
+This authentication functionality must be prepared without automatically activating mandatory password login during the current development stage.
+
+---
+
+# SECTION 15 — PUBLIC WEBSITE ORGANIZATION STRUCTURE
+
+Locate the existing public website statistics section displaying items such as:
+
+- 5 Designers.
+- 4 Photographers.
+- 3 Months.
+- MoMo & Airtel.
+
+Replace this particular statistics section with a professional organizational structure component.
+
+Use the attached image:
+
+Organization_Structure_Reference.png
+
+The image provides the required organizational hierarchy.
+
+Do not simply embed the reference image as a static organizational chart.
+
+Recreate it as a responsive, editable web component.
+
+## 15.1 Required Organizational Hierarchy
+
+Use the following initial structure:
+
+Board of Directors
+
+↓ 
+
+Managing Director / CEO
+
+↓
+
+General Manager
+
+↓
+
+Human Resource Manager (HR)
+
+Under Human Resource Manager, display three parallel departments.
+
+### Designing Department
+
+- Graphic Designers.
+- Machine Operators.
+
+### Cinematography Department
+
+- Videographers.
+- Photographers.
+
+### Service Department
+
+- Receptionists.
+- Supervisors.
+
+Preserve the hierarchy and department relationships shown in the attached reference.
+
+Use professionally corrected English labels without changing the organizational meaning.
+
+## 15.2 Organizational Chart Design
+
+The component must visually match the Public Website.
+
+Use:
+
+- The existing deep-green website background.
+- Existing company green accents.
+- Subtle green borders.
+- Clean professional typography.
+- Consistent node spacing.
+- Elegant connecting lines.
+- Balanced hierarchical alignment.
+- Smooth entrance animations where appropriate.
+- Readable and responsive layouts.
+
+Avoid harsh neon-green rectangular boxes that do not match the existing site.
+
+Use a clean hierarchical presentation on desktop and a readable stacked or expandable structure on mobile.
+
+## 15.3 Manager Organization Structure Editor
+
+Add an editable configuration section inside Website Management.
+
+Allow the Manager to:
+
+- Add positions.
+- Rename positions.
+- Remove positions.
+- Add departments.
+- Rename departments.
+- Remove departments.
+- Change hierarchy relationships.
+- Reorder positions.
+- Configure descriptions.
+- Configure display styles.
+- Preview changes.
+- Publish changes.
+- Hide the entire organizational structure.
+- Leave the section empty.
+- Replace the section with another supported content block.
+
+Persist configuration in the database.
+
+Prevent invalid hierarchy relationships and circular parent-child connections.
+
+The public organizational chart must remain separate from authentication roles and system permissions.
+
+Editing a public organizational title must not automatically grant administrative access to any account.
+
+Preserve the existing payment information and three-month download information elsewhere where relevant.
+
+---
+
+# SECTION 16 — ADVANCED PUBLIC WEBSITE CONTENT MANAGEMENT
+
+Expand the existing Website Management system into a professional, configurable content management workspace.
+
+The Manager must be able to modify the public website without writing code.
+
+Support management of:
+
+- Hero section.
+- Company introduction.
+- Company descriptions.
+- Services and products.
+- Service images.
+- Promotional banners.
+- Announcements.
+- Organization structure.
+- How Ordering Works.
+- Portfolio and gallery.
+- Contact information.
+- Social media links.
+- Opening hours.
+- Footer.
+- Additional website sections.
+
+## 16.1 Dynamic Website Sections
+
+Allow the Manager to add new supported content sections.
+
+Supported section types should include:
+
+- Heading and description.
+- Rich text content.
+- Image and text.
+- Full-width image.
+- Image gallery.
+- Service grid.
+- Portfolio section.
+- Promotional banner.
+- Announcement carousel.
+- Organizational chart.
+- Contact information.
+- Frequently asked questions.
+- Call-to-action section.
+- Testimonials.
+- Company achievements.
+
+Allow sections to be:
+
+- Added.
+- Edited.
+- Hidden.
+- Removed.
+- Reordered.
+- Duplicated.
+- Previewed.
+- Published.
+
+Provide supported style configuration options, including colors, alignment, spacing, typography, image positioning, and background styling.
+
+Prevent invalid configurations from breaking the website layout.
+
+Preserve existing content when adding new section-management functionality.
+
+Maintain the previously implemented Promotion Studio and announcement hover, expansion, and transition features.
+
+Use validated content components rather than allowing arbitrary executable JavaScript.
+
+Support draft and published versions, and provide a safe restoration option for previous published configurations.
+
+Changes must persist and become visible without requiring code changes or application redeployment.
+
+---
+
+# SECTION 17 — OTHER SERVICES & CONTRACTOR MANAGEMENT
+
+## 17.1 Third Daily Reports Tab
+
+Add a third tab to the existing Daily Reports workspace.
+
+The three tabs must be:
+
+1. Studio Photography.
+2. Graphic Design & Print.
+3. Other Services.
+
+Other Services must support activities performed by casual workers, freelancers, contractors, and external service providers who are not regular Graphic Designers or Photographers.
+
+Do not force external service work into the existing Studio or Graphic Design transaction categories.
+
+## 17.2 Contractor Registration
+
+Create a Manager workspace named:
+
+“Contractors & Service Providers”
+
+Allow the Manager to register recurring external service providers.
+
+Include:
+
+- Full name or business name.
+- Phone number.
+- Alternative contact information, optional.
+- Service specialization.
+- Services provided.
+- Location, optional.
+- Working arrangements.
+- Notes.
+- Active or inactive status.
+
+Service specializations may include installation, machine operation, tailoring, transportation, decoration, technical work, freelance production, and other Manager-configured services.
+
+Use customizable service categories.
+
+A registered contractor is a service-provider record, not automatically a system user.
+
+Do not automatically grant employee login permissions to contractors.
+
+## 17.3 Other Services Transaction Form
+
+Provide a professional and simple transaction recording form for Receptionists.
+
+Include:
+
+- Customer selection, where applicable.
+- Service description.
+- Work date.
+- Contractor selection.
+- Agreed customer amount.
+- Amount received from the customer.
+- Customer payment method.
+- Agreed contractor fee.
+- Amount paid to the contractor.
+- Contractor payment method.
+- Additional expenses, where applicable.
+- Notes.
+
+Allow two contractor selection methods:
+
+1. Registered Contractor.
+2. Unregistered Contractor.
+
+When selecting a registered contractor, automatically populate the existing name, phone number, specialization, and relevant information.
+
+Do not require the receptionist to repeatedly enter the contractor's details.
+
+For an unregistered contractor, allow the receptionist to enter the person's name manually.
+
+Collect additional contact information and specialization when necessary.
+
+Do not require permanent contractor registration before recording a legitimate one-time service.
+
+Allow the Manager to convert an appropriate one-time provider record into a registered contractor later while preserving its transaction history.
+
+Support expense-only contractor work where no direct paying customer exists.
+
+## 17.4 Contractor Financial Calculations
+
+Automatically calculate the following:
+
+Customer Balance Due = Agreed Customer Amount − Valid Customer Payments Received.
+
+Contractor Balance Payable = Agreed Contractor Fee − Valid Contractor Payments Made.
+
+Expected Service Margin Before Other Expenses = Agreed Customer Amount − Agreed Contractor Fee.
+
+Net Cash Contribution = Customer Payments Received − Contractor Payments Made − Other Recorded Cash Expenses.
+
+Clearly distinguish these financial values.
+
+Do not label the expected service margin as final net profit when materials, transport, overhead, or other expenses have not been included.
+
+Support additional payments to customers' existing balances and additional payments to contractors without overwriting previous payments.
+
+Prevent duplicate payment and expense records.
+
+## 17.5 Contractor History
+
+Allow the Manager to inspect each registered contractor's profile.
+
+Display:
+
+- Services performed.
+- Related transactions.
+- Customers served, where applicable.
+- Customer receipts associated with their work.
+- Agreed contractor fees.
+- Payments made to the contractor.
+- Outstanding contractor amounts.
+- Service dates.
+- Service history.
+- Transaction and payment references.
+
+Provide daily, weekly, monthly, yearly, and custom-date reporting.
+
+Support search and filtering.
+
+## 17.6 Contractor Payables
+
+Provide a Contractor Payables section within the financial or contractor management workspace.
+
+Display unpaid contractor amounts separately from customer Balance Due.
+
+Allow authorized users to record subsequent contractor payments.
+
+Maintain payment history and appropriate authorization.
+
+Do not treat money owed by customers and money owed to contractors as the same financial category.
+
+## 17.7 Integration with Central Financial Reporting
+
+Integrate Other Services into existing daily reports, company-wide financial reporting, Manager analytics, and PDF exports.
+
+Provide separate results for:
+
+- Studio Photography.
+- Graphic Design & Print.
+- Other Services.
+
+Provide a combined company overview without double-counting payments or expenses.
+
+Preserve same-day transaction editing and historical record locking rules.
+
+Record later payments on the actual payment dates.
+
+---
+
+# SECTION 18 — REAL STAFF DIRECTORY & WORKMATES CHAT
+
+## 18.1 Fix the Existing Colleagues Section
+
+Locate the Colleagues (Live Presence) section inside the Designer and Photographer chat workspaces.
+
+Improve this existing component into an accurate Staff Members or Workmates directory.
+
+The directory must be populated from actual registered and authorized staff accounts.
+
+Do not hardcode employee names or create fake employee profiles.
+
+Do not display QA accounts, placeholder accounts, or demonstration employees as genuine production staff.
+
+Keep demonstration profiles isolated and clearly identified during testing.
+
+Display the appropriate authorized categories:
+
+- Graphic Designers.
+- Photographers.
+- Receptionists.
+- System Manager / Super Admin.
+- Authorized Agents.
+- Other staff categories configured by the Manager.
+
+Do not display customer accounts or ordinary contractor records as internal workmates.
+
+Exclude locked, deleted, and unauthorized accounts from active communication selections.
+
+## 18.2 Staff Member Information
+
+For each employee, display:
+
+- Actual profile picture or initials.
+- Full name.
+- Staff role.
+- Department, where relevant.
+- Online or offline status.
+- Available or Busy status, where relevant.
+- Appropriate communication action.
+
+Use a green presence indicator for online users and a neutral indicator for offline users.
+
+Keep presence synchronized through the existing real-time system.
+
+## 18.3 Direct Staff Communication
+
+Allow authorized staff to click a colleague and open or reuse a private Workmates conversation.
+
+Preserve the existing default company group chat.
+
+Support:
+
+- Search by name.
+- Filter by department.
+- Filter by role.
+- Filter by availability.
+- Recent conversations.
+- Unread message indicators.
+
+Do not create unnecessary duplicate private conversations between the same participants.
+
+Preserve Manager supervisory visibility according to the company's existing disclosed communication policy.
+
+---
+
+# SECTION 19 — AGENT ACCOUNTS & DELEGATED ADMINISTRATION
+
+Introduce a new authorized internal account type named:
+
+Agent
+
+An Agent is an employee or authorized assistant appointed by the Super Admin to help manage specific company responsibilities.
+
+An Agent must not automatically receive all Manager permissions.
+
+## 19.1 Agent Account Creation
+
+Allow the System Manager to create Agent accounts from Staff & Roles or the existing user management workspace.
+
+Include:
+
+- Full name.
+- Email.
+- Phone number.
+- Role.
+- Assigned department or responsibility.
+- Account status.
+- Assigned permissions.
+- Notes, optional.
+
+Automatically generate a stable internal account identity.
+
+Provide appropriate account setup and invitation functionality.
+
+Preserve the current development preview mode without activating mandatory password login.
+
+## 19.2 Granular Agent Permissions
+
+Create a professional role and permission management interface.
+
+Allow the Super Admin to grant individual permissions by module.
+
+Supported permission categories should include:
+
+### Customer Management
+
+- View authorized customers.
+- Manage customer information.
+- View assigned customer conversations.
+- Participate in authorized conversations.
+
+### Job Card Management
+
+- View Job Cards.
+- Monitor Job Cards.
+- Assign Job Cards.
+- Review completed work.
+- Request corrections.
+- Manage authorized workflow operations.
+
+### Studio Management
+
+- View photography transactions.
+- Monitor Undelivered Photos.
+- Review editing progress.
+- Monitor delivery deadlines.
+- Inspect authorized studio reports.
+
+### Financial Management
+
+- View financial summaries.
+- View transactions.
+- Record authorized payments.
+- View outstanding customer balances.
+- View contractor payables.
+- Export permitted reports.
+
+Financial correction, reversal, and other sensitive actions must require explicitly granted permissions and any existing approval requirements.
+
+### Employee Management
+
+- View employee profiles.
+- Monitor employee activity.
+- Review attendance or availability information where available.
+- Review employee performance.
+- Manage specifically authorized staff operations.
+
+### Website Management
+
+- View website configuration.
+- Edit permitted website content.
+- Manage promotions.
+- Manage organizational chart content.
+- Publish content only when explicitly authorized.
+
+### AI Management
+
+- Use permitted Afro_cub AI capabilities.
+- Review authorized AI usage.
+- Maintain assigned AI knowledge categories.
+- Manage AI configuration only when explicitly authorized.
+
+### Reporting
+
+- View selected department reports.
+- Generate authorized reports.
+- Export authorized reports.
+- Monitor selected performance indicators.
+
+For each applicable module, allow granular permissions such as:
+
+View, Create, Edit, Approve, Assign, Publish, Export, Archive.
+
+Support department-level and record-level scope restrictions.
+
+## 19.3 Agent Workspace
+
+Create an Agent dashboard that displays only modules and actions the Agent has been authorized to use.
+
+Do not display irrelevant administrative modules.
+
+If the Agent has reporting permissions only, show reporting functions.
+
+If the Agent manages website content only, show the relevant website management functionality.
+
+Include:
+
+- Assigned responsibilities.
+- Relevant notifications.
+- Authorized conversations.
+- Available quick actions.
+- Account settings.
+- Afro_cub AI with role-appropriate capabilities.
+
+Apply permissions in the backend, API endpoints, database access, and real-time events.
+
+Do not rely only on hidden sidebar menus.
+
+## 19.4 Agent Permission Restrictions
+
+Agents must not be able to:
+
+- Promote themselves to Super Admin.
+- Grant themselves additional permissions.
+- Create another Super Admin.
+- Modify their own permission assignments.
+- Disable system-wide security.
+- Access private credentials.
+- Bypass financial audit requirements.
+- Perform unrestricted administrative actions.
+
+Allow the Super Admin to modify, suspend, or revoke Agent permissions.
+
+Changes must take effect immediately for subsequent authorized operations, including active sessions and WebSocket subscriptions.
+
+Maintain a complete permission change history.
+
+---
+
+# SECTION 20 — SUPER ADMIN CONTROL CENTER
+
+The existing System Manager account should remain the highest authorized application administration role.
+
+Use System Manager and Super Admin consistently to refer to this existing highest-level authority rather than creating conflicting duplicate administrative accounts.
+
+Expand the Manager's control capabilities through a professional, organized configuration workspace.
+
+## 20.1 Central System Management
+
+Provide configuration sections for:
+
+- Company Settings.
+- Website Management.
+- Organization Structure.
+- Staff & Roles.
+- Agents & Permissions.
+- Departments.
+- Worker Categories.
+- Products & Services.
+- Job Card Templates.
+- Job Assignment Configuration.
+- Field Work Configuration.
+- Studio Configuration.
+- Photo Delivery Settings.
+- Contractor Management.
+- Payment Methods.
+- Financial Reporting Settings.
+- Notifications.
+- Chat Settings.
+- Group Management.
+- Afro_cub AI Management.
+- Account Security.
+- Login Activity.
+- Audit Logs.
+- Theme & Appearance.
+- Data Export.
+- Backup & Recovery, where supported by the infrastructure.
+
+Reuse existing settings sections instead of duplicating them.
+
+Group related settings to avoid an excessively long sidebar.
+
+## 20.2 Configurable Business Operations
+
+Allow the Manager to configure appropriate operational settings, including:
+
+- Add or modify service categories.
+- Add or modify worker categories.
+- Manage departments.
+- Configure Job Card fields.
+- Configure optional Field Work fields.
+- Configure notification preferences.
+- Configure delivery information.
+- Configure supported file types and upload limits.
+- Configure business hours.
+- Configure payment instructions.
+- Configure report display options.
+- Configure website sections.
+- Configure AI quick actions.
+- Configure employee roles and delegated permissions.
+
+Validate all configuration changes.
+
+Preserve existing records when categories or settings are changed.
+
+Do not allow changes to business configuration to corrupt historical reports.
+
+## 20.3 Administrative Safeguards
+
+Providing comprehensive control to the Super Admin does not mean removing financial integrity or security safeguards.
+
+The Manager must not be given an ordinary interface that can silently:
+
+- Erase financial history.
+- Alter verified payment records without an audit trail.
+- Reveal user passwords.
+- Reveal private API credentials.
+- Delete security logs.
+- Remove mandatory integrity constraints.
+- Bypass authentication safeguards in production.
+- Rewrite historical employee activity without preserving the original records.
+
+Provide authorized correction, archival, restoration, and recovery procedures instead.
+
+Record significant administrative changes with timestamps, responsible users, previous values, and new values.
+
+Provide confirmation dialogs for consequential operations.
+
+---
+
+# SECTION 21 — ADDITIONAL PRODUCTIVITY IMPROVEMENTS
+
+Implement the following practical improvements to reduce unnecessary work without introducing oversized or unrelated modules.
+
+## 21.1 Unified Task Overview
+
+Provide a compact role-specific Today workspace or dashboard section.
+
+Automatically display relevant tasks such as:
+
+- New customer messages.
+- Assigned Job Cards.
+- Jobs awaiting approval.
+- Photo editing deadlines.
+- Undelivered customer files.
+- Pending Field Work submissions.
+- Outstanding payments requiring attention.
+- Other authorized responsibilities.
+
+Use existing records rather than forcing employees to manually create duplicate task entries.
+
+## 21.2 Deadline Reminders
+
+Provide configurable reminders for:
+
+- Upcoming Job Card deadlines.
+- Overdue Job Cards.
+- Expected photo delivery deadlines.
+- Overdue photo deliveries.
+- Customer payments with an agreed due date.
+- Contractor payment deadlines, where applicable.
+
+Notify only relevant authorized users.
+
+Prevent repetitive notifications for the same event.
+
+Allow the Manager to configure reminder timing.
+
+Do not automatically send payment reminders to customers without appropriate authorization.
+
+## 21.3 Global Workspace Search
+
+Add a practical search capability to existing dashboards.
+
+Depending on user permissions, allow searching for:
+
+- Customers.
+- Staff members.
+- Conversations.
+- Job Cards.
+- Studio Transactions.
+- Photo preparation tasks.
+- Field Work reports.
+- Contractors.
+- Financial transactions.
+- Website content.
+
+Display search results by category with direct navigation.
+
+Respect all role and record-level permissions.
+
+## 21.4 Quick Actions & Templates
+
+Provide configurable shortcuts for commonly repeated operations.
+
+Examples:
+
+- New Studio Transaction.
+- Create Job Card.
+- Record Customer Payment.
+- Register Walk-In Customer.
+- Submit Field Work.
+- Open Undelivered Photos.
+- Review Pending Approvals.
+- Prepare Daily Report.
+
+Support reusable professional message templates for:
+
+- Customer greetings.
+- Payment instructions.
+- Order confirmation.
+- Requesting missing design information.
+- Design preview messages.
+- Photo delivery updates.
+- Payment reminders.
+
+Allow the Manager to maintain approved templates.
+
+Users must be able to review and personalize messages before sending.
+
+## 21.5 Unified Notifications
+
+Improve the existing Notifications module.
+
+Organize notifications into categories such as:
+
+- Messages.
+- Job Cards.
+- Approvals.
+- Photo Deliveries.
+- Field Reports.
+- Payments.
+- Account Security.
+- System Announcements.
+
+Include:
+
+- Read and unread status.
+- Relevant timestamps.
+- Direct links to related records.
+- Mark as Read.
+- Mark All as Read.
+- Appropriate filtering.
+
+Synchronize notification counts across the sidebar and dashboard.
+
+Avoid duplicate notifications.
+
+## 21.6 Activity History & Traceability
+
+Provide relevant activity timelines for customer orders, Job Cards, photo deliveries, payments, and Field Work.
+
+Show the chronological history of important actions, including:
+
+- Creation.
+- Assignment.
+- Status updates.
+- Corrections.
+- Payments.
+- Approval.
+- Delivery.
+
+Keep the experience simple and readable.
+
+Do not expose restricted audit information to unauthorized users.
+
+## 21.7 Improved Financial Documents
+
+Preserve the existing PDF reporting functionality and improve the professional presentation of financial documents.
+
+Where appropriate, support:
+
+- Individual transaction receipts.
+- Customer payment summaries.
+- Outstanding balance summaries.
+- Contractor payment summaries.
+- Daily department reports.
+- Combined daily financial reports.
+
+Use company branding, accurate financial amounts, transaction references, dates, and responsible staff information.
+
+These documents must be identified accurately as internal receipts or payment records. Do not represent them as legally compliant tax invoices without the required fiscal integration and configuration.
+
+---
+
+# SECTION 22 — FINAL UI/UX POLISH
+
+Perform comprehensive interface refinement across the application.
+
+Do not unnecessarily redesign the entire system.
+
+Maintain the current professional visual identity.
+
+Review all workspaces:
+
+- Public Website.
+- Customer Portal.
+- Receptionist Dashboard.
+- Graphic Designer Dashboard.
+- Photographer Dashboard.
+- Agent Dashboard.
+- Manager Dashboard.
+
+Ensure consistent:
+
+- Typography.
+- Input labels.
+- Button styling.
+- Spacing.
+- Form validation.
+- Dropdown behavior.
+- Date and time formatting.
+- Currency formatting.
+- Icons.
+- Sidebar navigation.
+- Page headings.
+- Tables.
+- Cards.
+- Dialogs.
+- Empty states.
+- Loading states.
+- Error messages.
+- Confirmation messages.
+- Dark and Light themes.
+- Hover effects.
+- Smooth transitions.
+
+Use professional teal and green accents consistent with the existing application.
+
+Avoid oversized decorative components, excessive cards, unnecessary visual effects, and crowded forms.
+
+Replace harsh or visually inconsistent scrollbars where possible while preserving accessibility.
+
+Ensure that long conversations, tables, and staff lists scroll correctly.
+
+Keep chat composers accessible while conversation content scrolls.
+
+Improve responsive behavior for small laptop screens, tablets, and smartphones.
+
+All operational interfaces should minimize the number of actions required to complete common tasks.
+
+---
+
+# SECTION 23 — LEGACY BRANDING CORRECTION
+
+Review all user-facing application content.
+
+Some existing automatic messages still use the previous company name:
+
+Imanzi Studio & Print.
+
+Replace outdated user-facing company references with:
+
+ONE AND ONLY DESIGNERS GROUP LTD
+
+Check:
+
+- Welcome messages.
+- Automatic chat replies.
+- Notifications.
+- PDF reports.
+- Page metadata.
+- AI responses.
+- Email templates.
+- Website descriptions.
+- Login screens.
+- Dashboard labels.
+- Account settings.
+
+Do not unnecessarily change existing internal database identifiers, historical references, or integration identifiers where doing so would break functionality.
+
+Preserve genuine historical records.
+
+---
+
+# SECTION 24 — BACKEND, DATABASE & REAL-TIME INTEGRATION
+
+Implement all functionality using the current application architecture.
+
+Review and safely extend existing database structures for:
+
+- Users.
+- Roles.
+- Permissions.
+- Departments.
+- Sessions.
+- Chats.
+- Chat Participants.
+- Messages.
+- Notifications.
+- Job Cards.
+- Studio Transactions.
+- Photo Preparation Tasks.
+- Photo Deliveries.
+- Customer Payments.
+- Customer Balances.
+- Contractors.
+- Other Services Transactions.
+- Contractor Payments.
+- Contractor Payables.
+- Daily Reports.
+- AI Conversations.
+- AI Quick Actions.
+- AI Configuration.
+- Company Knowledge Base.
+- Website Sections.
+- Organizational Hierarchy.
+- System Settings.
+- Audit Logs.
+
+Create additional fields or tables only where necessary.
+
+Reuse existing financial records and relationships.
+
+Prevent duplicate transactions and orphaned records.
+
+Use stable internal identifiers.
+
+Validate all financial calculations on the server.
+
+Use database transactions for related operations that must succeed together.
+
+Maintain real-time synchronization for:
+
+- Staff presence.
+- Messages.
+- Job Cards.
+- Photo editing tasks.
+- Photo completion.
+- Delivery updates.
+- Studio Transactions.
+- Customer payments.
+- Outstanding balances.
+- Contractor payments.
+- Notifications.
+- Manager statistics.
+- Agent permission changes.
+
+Ensure events are only sent to authorized recipients.
+
+Preserve existing security, file access, account recovery, report locking, and payment verification safeguards.
+
+---
+
+# SECTION 25 — SYSTEM FINALIZATION & FUNCTIONAL TESTING
+
+Complete a systematic review of the existing application and the newly requested functionality.
+
+Do not finish after building only frontend interfaces.
+
+Every visible action must be connected to its intended operation.
+
+## Required Testing
+
+Verify the following:
+
+1. Studio Transaction fields have permanent visible labels.
+2. Receptionists can quickly record photography sessions.
+3. Only actual photographers appear in the photographer selector.
+4. Photography session and expected delivery times are saved correctly.
+5. Photographers receive the correct notifications.
+6. Undelivered Photos displays actual pending records.
+7. Photographers can mark editing as completed.
+8. Reception receives the completion notification.
+9. Only authorized Receptionists can perform final customer delivery.
+10. Digital and physical delivery records work correctly.
+11. Graphic Design Job Cards automatically create linked financial records.
+12. Duplicate Job Card transactions are prevented.
+13. Payments can be recorded independently of job approval status.
+14. Partial payments and subsequent payments calculate correctly.
+15. Customer Balance Due displays accurate information.
+16. Fully paid orders leave the active Balance Due list.
+17. Historical payment records remain auditable.
+18. Other Services transactions work correctly.
+19. Registered contractors can be selected without duplicate data entry.
+20. One-time contractors can be recorded.
+21. Contractor payables calculate correctly.
+22. Financial summaries do not double-count transactions.
+23. Department reports and combined reports calculate correctly.
+24. Historical report locking continues to work.
+25. Company logo navigation preserves the user session.
+26. Afro_cub AI uses the supplied robot mascot.
+27. The AI side panel opens and closes correctly.
+28. AI quick actions correspond to the user's actual role.
+29. Translation preserves original messages.
+30. AI-generated Job Cards require authorized confirmation.
+31. AI mockup generation uses a genuine configured service.
+32. AI information access respects user permissions.
+33. Voice notes and microphone permissions work correctly.
+34. Customer Dark and Light modes affect the entire portal.
+35. Valid customer sessions persist across supported website navigation.
+36. The organizational chart follows the supplied hierarchy.
+37. Manager organizational chart editing works.
+38. Website sections can be configured and published.
+39. Workmates lists display actual authorized employee accounts.
+40. Staff presence works in real time.
+41. Authorized private conversations work correctly.
+42. The Super Admin can create Agent accounts.
+43. Agent permissions are enforced on the frontend and backend.
+44. Unauthorized Agents cannot access restricted modules.
+45. Permission revocation takes effect correctly.
+46. Super Admin configuration changes persist.
+47. All required buttons, menus, forms, links, and dialogs are functional.
+48. Existing Master Prompt V1 functionality remains operational.
+49. Mobile and desktop interfaces remain usable.
+50. Mandatory password login remains unactivated in the isolated development environment.
+
+Run available TypeScript validation, application builds, regression tests, and relevant integration tests.
+
+Inspect for broken routes, missing imports, database errors, incorrect permissions, duplicate components, and runtime errors.
+
+Fix issues introduced during implementation.
+
+Test cross-role workflows using clearly identified demonstration records without modifying real business data.
+
+---
+
+# SECTION 26 — FINAL IMPLEMENTATION REPORT
+
+After performing the actual code changes, provide a structured final report containing:
+
+- Completed features.
+- Previously implemented features preserved.
+- Files created.
+- Files modified.
+- Database migrations.
+- New and updated API endpoints.
+- Real-time events.
+- New account roles.
+- Agent permission architecture.
+- Financial calculation improvements.
+- AI capabilities that are operational.
+- AI capabilities requiring external configuration.
+- UI/UX improvements.
+- Security improvements.
+- Functional test results.
+- Build and TypeScript validation results.
+- Remaining issues.
+- Production deployment requirements.
+
+Clearly distinguish:
+
+- Fully implemented and tested.
+- Implemented but not externally verified.
+- Partially implemented.
+- Requires external API or infrastructure configuration.
+- Not implemented.
+
+Do not falsely report successful AI generation, microphone recording, secure file storage, payment verification, authentication, backups, or deployment testing if those services are not actually available or have not been tested.
+
+Do not stop after providing a plan. Inspect and modify the existing project.
+
+The final objective is a professional, reliable, secure, intelligent, and easy-to-use business management platform for ONE AND ONLY DESIGNERS GROUP LTD that supports daily customer service, design and photography operations, cashier responsibilities, financial reporting, contractor management, employee collaboration, delegated administration, website management, and AI-assisted productivity.
+
+Complete the operational and interface finalization while leaving mandatory password login activation for a separate future authorization.
